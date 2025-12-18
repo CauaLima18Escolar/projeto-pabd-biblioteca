@@ -4,7 +4,9 @@ var db = require("../utils/db");
 
 /* GET users listing. */
 router.get("/listar", function (req, res) {
-  var cmd = "SELECT * FROM TbNacionalidade ORDER ";
+  let cmd = 'SELECT IdAutor, NoAutor, NoNacionalidade';
+  cmd += ' FROM TbAutor AS a INNER JOIN TbNacionalidade AS n';
+  cmd += ' ON a.IdNacionalidade = n.IdNacionalidade ORDER BY NoAutor';
   db.query(cmd, [], function (erro, listagem) {
     if (erro) {
       res.send(erro);
@@ -19,7 +21,16 @@ router.get("/adicionar", (req, res) => {
 });
 
 router.post("/adicionar", (req, res) => {
-  console.log("Salvou!")
+  let nome = req.body.nome;
+  let nacionalidade = req.body.nacionalidade;
+
+  let cmd = "INSERT INTO TbAutor (NoAutor, IdNacionalidade) VALUES (?, ?);"
+  db.query(cmd, [nome, nacionalidade], (erro) => {
+    if (erro) {
+      res.send(erro)
+    }
+    res.redirect("/autores/listar")
+  });
 });
 
 module.exports = router;
