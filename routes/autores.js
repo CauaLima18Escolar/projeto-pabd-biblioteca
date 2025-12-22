@@ -16,11 +16,11 @@ router.get("/listar", function (req, res) {
   });
 });
 
-router.get("/adicionar", (req, res) => {
-  res.render("autores-adicionar.ejs");
+router.get("/add", (req, res) => {
+  res.render("autores-adicionar.ejs", { resultado: {} });
 });
 
-router.post("/adicionar", (req, res) => {
+router.post("/add", (req, res) => {
   let nome = req.body.nome;
   let nacionalidade = req.body.nacionalidade;
 
@@ -29,8 +29,21 @@ router.post("/adicionar", (req, res) => {
     if (erro) {
       res.send(erro)
     }
-    res.redirect("/autores/listar")
+    res.redirect("/autores/listar", {resultado: {}})
   });
 });
+
+router.get("/edit/:id", (req, res) => {
+  let id = req.params.id;
+  let cmd = "SELECT * FROM TbAutor WHERE IdAutor = ?;"
+
+  db.query(cmd, [id], (erro, listagem) => {
+    if (erro) {
+      res.send(erro);
+    }
+
+    res.render("autores-adicionar", {resultado: listagem[0]});
+  })
+})
 
 module.exports = router;

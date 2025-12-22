@@ -14,6 +14,7 @@ db.connect(function(erro) {
     }
 
     console.log('Conectando ao banco de dados');
+    console.log('Rodando em: http://localhost:3000');
 });
 
 global.db = db;
